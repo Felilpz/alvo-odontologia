@@ -14,7 +14,7 @@
   let lenis = null;
   if (animar) {
     gsap.registerPlugin(ScrollTrigger, SplitText);
-    lenis = new Lenis();
+    lenis = new Lenis({ lerp: 0.08 });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((t) => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
@@ -171,11 +171,15 @@
   const observador = new ResizeObserver(medir);
   secoes.forEach((s) => observador.observe(s));
 
+  // No computador ela também recua um pouco, para o efeito aparecer na tela larga.
+  const telaGrande = matchMedia('(min-width: 900px)');
   // A seção coberta sobe devagar e escurece enquanto a próxima passa por cima.
   secoes.slice(0, -1).forEach((sec, i) => {
     const proxima = secoes[i + 1];
-    gsap.fromTo(sec, { y: 0, '--sombra': 0 }, {
-      y: () => -innerHeight * 0.12, '--sombra': 0.5, ease: 'none',
+    gsap.fromTo(sec, { y: 0, scale: 1, '--sombra': 0 }, {
+      y: () => -innerHeight * (telaGrande.matches ? 0.18 : 0.12),
+      scale: () => (telaGrande.matches ? 0.94 : 1),
+      '--sombra': 0.5, ease: 'none',
       scrollTrigger: {
         start: () => inicioDe(proxima) - innerHeight,
         end: () => inicioDe(proxima),

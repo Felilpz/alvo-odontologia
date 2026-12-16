@@ -283,6 +283,16 @@ input::placeholder { color: #756960; opacity: 1; }
   .lista .seta { grid-column: 3; justify-self: end; }
 }
 
+/* Computador: cada seção é um slide do tamanho da tela, com a foto de ponta a ponta */
+@media (min-width: 900px) and (min-height: 560px) {
+  .anim main { background: var(--cafe); }
+  .manifesto, .equipe { padding: 0; align-items: center; }
+  .manifesto .foto, .equipe .foto { height: 100vh; max-height: none; aspect-ratio: auto; }
+  .tratamentos { padding-block: clamp(2.5rem, 9vh, 8rem); }
+  .tratamentos h2 { margin-bottom: clamp(1.5rem, 6vh, 5rem); }
+  .lista a { padding-block: clamp(1rem, 3.4vh, 2.4rem); }
+}
+
 /* Descrição só no hover quando existe mouse; no toque fica sempre visível */
 @media (min-width: 900px) and (hover: hover) {
   .lista .desc { opacity: 0; transform: translateX(-12px); transition: opacity .45s, transform .5s var(--ease); }
