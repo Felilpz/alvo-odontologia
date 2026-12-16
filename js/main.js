@@ -73,6 +73,11 @@
     if (e.matches && menuAberto()) alternarMenu(false);
   });
 
+  /* ---------- Posição das seções ---------- */
+  const secoes = $$('main > section');
+  // Posição no fluxo da página: uma seção grudada informa a posição da tela, não a real.
+  const inicioDe = (sec) => secoes.slice(0, secoes.indexOf(sec)).reduce((y, s) => y + s.offsetHeight, 0);
+
   /* ---------- Links internos ---------- */
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href^="#"]');
@@ -90,7 +95,7 @@
     alvo.tabIndex = -1;
     alvo.focus({ preventScroll: true });
     sincronizar();
-    if (lenis) lenis.scrollTo(alvo, { duration: 1.2 });
+    if (lenis) lenis.scrollTo(secoes.includes(alvo) ? inicioDe(alvo) : 0, { duration: 1.2 });
     else alvo.scrollIntoView();
   });
 
@@ -159,6 +164,37 @@
 
   aoRolar();
   if (!animar) return;
+
+  /* ---------- Seções em slide ---------- */
+  const medir = () => secoes.forEach((s) => s.style.setProperty('--altura', s.offsetHeight + 'px'));
+  medir();
+  const observador = new ResizeObserver(medir);
+  secoes.forEach((s) => observador.observe(s));
+
+  // A seção coberta sobe devagar e escurece enquanto a próxima passa por cima.
+  secoes.slice(0, -1).forEach((sec, i) => {
+    const proxima = secoes[i + 1];
+    gsap.fromTo(sec, { y: 0, '--sombra': 0 }, {
+      y: () => -innerHeight * 0.12, '--sombra': 0.5, ease: 'none',
+      scrollTrigger: {
+        start: () => inicioDe(proxima) - innerHeight,
+        end: () => inicioDe(proxima),
+        scrub: true, invalidateOnRefresh: true,
+      },
+    });
+  });
+
+  // Teclado: ao voltar com Tab para uma seção coberta, rola até o item focado.
+  $('main').addEventListener('focusin', (e) => requestAnimationFrame(() => {
+    const sec = e.target.closest('main > section');
+    if (!sec || sec === e.target || !e.target.matches(':focus-visible')) return;
+    const proxima = secoes[secoes.indexOf(sec) + 1];
+    const item = e.target.getBoundingClientRect();
+    if (!proxima || item.bottom < proxima.getBoundingClientRect().top) return;
+    const y = inicioDe(sec) + item.top - sec.getBoundingClientRect().top;
+    sincronizar();
+    lenis.scrollTo(Math.max(0, Math.min(y - innerHeight / 2, inicioDe(proxima) - innerHeight)), { duration: 0.6 });
+  }));
 
   /* ---------- Animações ---------- */
   const fontes = Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1200))]);

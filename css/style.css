@@ -216,6 +216,23 @@ input::placeholder { color: #756960; opacity: 1; }
 .local p { margin: .75rem 0 2rem; color: var(--taupe); }
 .local iframe { width: 100%; height: 22rem; border: 0; background: #E3DFDA; filter: grayscale(1) sepia(.18); }
 
+/* ---------- Seções em slide ----------
+   Cada seção gruda quando seu fim chega à tela e a próxima desliza por cima.
+   --altura vem do JS; seções maiores que a tela rolam inteiras antes de grudar. */
+.anim main > section {
+  position: sticky; top: min(0px, calc(100svh - var(--altura, 100svh)));
+  min-height: 100vh; min-height: 100lvh;
+}
+.anim main > .hero { min-height: 100vh; min-height: 100svh; }
+.anim main > .contato { position: relative; top: auto; }
+.anim main > section::before {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: var(--cafe); opacity: var(--sombra, 0);
+}
+.manifesto, .equipe { background: var(--off); }
+.anim .tratamentos { display: flex; flex-direction: column; justify-content: center; }
+.anim :is(.manifesto, .equipe, .contato) { align-content: center; }
+
 /* ---------- Rodapé ---------- */
 .footer {
   display: grid; gap: 2.25rem; padding: 4rem var(--margem) 3rem;
