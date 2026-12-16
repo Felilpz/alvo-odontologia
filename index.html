@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clínica Alvo Odontologia | Dentista em Vitória/ES</title>
+  <meta name="description" content="Clínica odontológica em Vitória/ES. Clínica geral, ortodontia, implantes e estética dental. Agende sua avaliação pelo WhatsApp.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#F7F5F2">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Clínica Alvo Odontologia">
+  <meta property="og:title" content="Clínica Alvo Odontologia | Dentista em Vitória/ES">
+  <meta property="og:description" content="Odontologia com tempo, escuta e planejamento, em Vitória.">
+  <meta property="og:image" content="assets/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Consultório odontológico claro, com duas cadeiras de atendimento">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <!-- Liga o modo animado só quando o visitante não pediu menos movimento.
+       Se as bibliotecas não chegarem em 4s, a página aparece sem animação. -->
+  <script>
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('anim');
+      setTimeout(function () {
+        if (!window.alvoPronto) document.documentElement.classList.remove('anim');
+      }, 4000);
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Playfair+Display:wght@400;500&display=swap">
+  <link rel="preload" as="image" href="assets/img/hero-mobile.webp" media="(max-width: 767px)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/img/hero.webp" media="(min-width: 768px)" fetchpriority="high">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" integrity="sha384-3vCAhD+a3BOliP3QqjQINn6ZWiZxoqu0WFxX5ZQZgqekDZuSb1mJBrrLMmu94H8f" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" integrity="sha384-H2WL1iy/jKQQ7MTHU2hskZKNHTYWWD/KgKE1vCNnaWY8An2ESTh23KN/fTp8XS3j" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js" integrity="sha384-e98MX/fxZrUXA/6T+aCptryLfHgR2FpEmWxDbbPloHT0Qg79dEXKdLJ/iwD2lzxs" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js" integrity="sha384-z+kih++H4MusvnV4RVSUxpzFn/GVoeNl+dnM4RUkmy8lIBvvB4E1q9sINYhS9Bcj" crossorigin="anonymous"></script>
+  <script defer src="js/main.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dentist",
+    "name": "Clínica Alvo Odontologia",
+    "image": "assets/img/og.jpg",
+    "telephone": "+5527900000000",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Rua Exemplo, 100, Praia do Canto",
+      "addressLocality": "Vitória",
+      "addressRegion": "ES",
+      "postalCode": "29000-000",
+      "addressCountry": "BR"
+    },
+    "areaServed": { "@type": "City", "name": "Vitória" },
+    "openingHoursSpecification": [{
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "08:00",
+      "closes": "20:00"
+    }]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <div class="loader" aria-hidden="true">
+    <span class="logo"><small>Clínica</small>Alvo</span>
+  </div>
+
+  <header class="header" id="topo">
+    <nav class="nav" aria-label="Principal">
+      <a class="link" href="#clinica">Clínica</a>
+      <a class="link" href="#tratamentos">Tratamentos</a>
+      <a class="link" href="#equipe">Equipe</a>
+      <a class="link" href="#contato">Contato</a>
+    </nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <a class="logo" href="#inicio" aria-label="Clínica Alvo, voltar ao início"><small>Clínica</small>Alvo</a>
+  </header>
+
+  <div class="menu" id="menu" inert>
+    <nav aria-label="Menu">
+      <a href="#clinica">Clínica</a>
+      <a href="#tratamentos">Tratamentos</a>
+      <a href="#equipe">Equipe</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <p>Rua Exemplo, 100, Praia do Canto<br>Vitória/ES</p>
+  </div>
+
+  <main id="conteudo">
+
+    <section class="hero" id="inicio">
+      <picture>
+        <source media="(max-width: 767px)" srcset="assets/img/hero-mobile.webp" width="900" height="1500">
+        <img class="hero-img" src="assets/img/hero.webp" width="2000" height="1250" alt="Consultório odontológico claro, com cadeiras de atendimento e luz natural" fetchpriority="high">
+      </picture>
+      <div class="hero-text">
+        <h1>Cuidado que se vê <br>no sorriso.</h1>
+        <p>Odontologia com tempo, escuta e planejamento, em Vitória.</p>
+        <a class="btn" href="#contato">Agendar avaliação <span class="seta" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="manifesto" id="clinica">
+      <div class="manifesto-text">
+        <h2 data-linhas>Não é sobre pressa. <br>É sobre precisão.</h2>
+        <p data-sobe>Alvo é saber aonde chegar antes de começar. Por isso, a primeira consulta é de conversa, exame e planejamento. Você entende cada etapa e decide com calma.</p>
+      </div>
+      <figure class="foto" data-foto>
+        <img src="assets/img/manifesto.webp" srcset="assets/img/manifesto-720.webp 720w, assets/img/manifesto.webp 1200w" sizes="(max-width: 767px) 100vw, 50vw" width="1200" height="1500" loading="lazy" decoding="async" alt="Mulher de cabelos cacheados sorrindo, em close">
+      </figure>
+    </section>
+
+    <section class="tratamentos" id="tratamentos">
+      <h2 data-linhas>Da limpeza ao implante.</h2>
+      <ul class="lista">
+        <li><a href="#contato" data-tratamento="Clínica geral">
+          <span class="nome">Clínica geral</span>
+          <span class="desc">Consultas de rotina, limpeza, restaurações e prevenção.</span>
+          <span class="seta" aria-hidden="true">→</span>
+        </a></li>
+        <li><a href="#contato" data-tratamento="Ortodontia">
+          <span class="nome">Ortodontia</span>
+          <span class="desc">Aparelhos fixos e alinhadores para posicionar dentes e mordida.</span>
+          <span class="seta" aria-hidden="true">→</span>
+        </a></li>
+        <li><a href="#contato" data-tratamento="Implantes">
+          <span class="nome">Implantes</span>
+          <span class="desc">Reposição de dentes ausentes, planejada com exames de imagem.</span>
+          <span class="seta" aria-hidden="true">→</span>
+        </a></li>
+        <li><a href="#contato" data-tratamento="Estética dental">
+          <span class="nome">Estética dental</span>
+          <span class="desc">Clareamento, facetas e restaurações, sempre após avaliação clínica.</span>
+          <span class="seta" aria-hidden="true">→</span>
+        </a></li>
+      </ul>
+    </section>
+
+    <section class="equipe" id="equipe">
+      <div class="equipe-text">
+        <h2 data-linhas>Quem cuida de você.</h2>
+        <div data-sobe>
+          <p class="dr">Dr. Rafael Monteiro</p>
+          <p class="cro">Implantodontia · CRO-ES 00000</p>
+          <p>Acompanha o tratamento do primeiro exame à manutenção. Explica o que vê, mostra as opções e respeita o seu tempo.</p>
+          <a class="btn" target="_blank" rel="noopener" href="https://wa.me/5527900000000?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20falar%20com%20a%20cl%C3%ADnica.">Fale conosco <span class="seta" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <figure class="foto" data-foto>
+        <img src="assets/img/equipe.webp" srcset="assets/img/equipe-800.webp 800w, assets/img/equipe.webp 1500w" sizes="(max-width: 767px) 100vw, 60vw" width="1500" height="1300" loading="lazy" decoding="async" alt="Dentista mostra uma radiografia na tela para a paciente">
+      </figure>
+    </section>
+
+    <section class="contato" id="contato">
+      <div>
+        <h2 data-linhas>Vamos marcar sua avaliação.</h2>
+        <form class="form" data-sobe data-whatsapp="5527900000000" action="https://wa.me/5527900000000" target="_blank">
+          <div class="campo">
+            <label for="nome">Nome</label>
+            <input id="nome" name="nome" type="text" autocomplete="name" required aria-describedby="e-nome">
+            <p class="erro" id="e-nome"></p>
+          </div>
+          <div class="campo">
+            <label for="whatsapp">WhatsApp</label>
+            <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(27) 90000-0000" required aria-describedby="e-whatsapp">
+            <p class="erro" id="e-whatsapp"></p>
+          </div>
+          <div class="campo">
+            <label for="tratamento">Tratamento</label>
+            <select id="tratamento" name="tratamento" required aria-describedby="e-tratamento">
+              <option value="">Selecione</option>
+              <option>Clínica geral</option>
+              <option>Ortodontia</option>
+              <option>Implantes</option>
+              <option>Estética dental</option>
+              <option>Ainda não sei</option>
+            </select>
+            <p class="erro" id="e-tratamento"></p>
+          </div>
+          <fieldset class="campo" aria-describedby="e-periodo">
+            <legend>Melhor período</legend>
+            <div class="periodos">
+              <label><input type="radio" name="periodo" value="Manhã" required><span>Manhã</span></label>
+              <label><input type="radio" name="periodo" value="Tarde"><span>Tarde</span></label>
+              <label><input type="radio" name="periodo" value="Noite"><span>Noite</span></label>
+            </div>
+            <p class="erro" id="e-periodo"></p>
+          </fieldset>
+          <button class="btn" type="submit">Enviar pelo WhatsApp <span class="seta" aria-hidden="true">→</span></button>
+          <p class="aviso" role="status"></p>
+          <p class="nota">Seus dados não ficam salvos no site. Eles seguem apenas na mensagem que você enviar.</p>
+        </form>
+      </div>
+      <div class="local" data-sobe>
+        <address>Rua Exemplo, 100, Praia do Canto<br>Vitória/ES</address>
+        <p>Segunda a sexta, 8h às 20h</p>
+        <iframe src="https://www.google.com/maps?q=Praia%20do%20Canto%2C%20Vit%C3%B3ria%2C%20ES&amp;z=15&amp;hl=pt-BR&amp;output=embed" title="Mapa da localização da clínica em Vitória/ES" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="logo" href="#inicio" aria-label="Clínica Alvo, voltar ao início"><small>Clínica</small>Alvo</a>
+    <div>
+      <p>Rua Exemplo, 100, Praia do Canto<br>Vitória/ES</p>
+      <p><a class="link" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></p>
+    </div>
+    <div>
+      <p>Clínica Alvo Odontologia — CRO-ES 00000</p>
+      <p>Responsável técnico: Dr. Rafael Monteiro — CRO-ES 00000</p>
+      <p>Site demonstrativo. Clínica, profissional e contatos fictícios.</p>
+      <p>Site desenvolvido por <a class="link" href="https://www.tenir.com.br" target="_blank" rel="noopener">Tenir</a></p>
+    </div>
+  </footer>
+
+  <a class="whats" target="_blank" rel="noopener" aria-label="Conversar pelo WhatsApp" href="https://wa.me/5527900000000?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20falar%20com%20a%20cl%C3%ADnica.">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.3a8.5 8.5 0 1 1 3.2 3.1z"/><path d="M9 8.2c-.6.5-.8 1.300-.4 2.300a8.500 8.500 0 0 0 4.600 4.600c1 .4 1.800.2 2.300-.4l.4-.8-2-1.200-.9.800a6 6 0 0 1-2.500-2.500l.8-.9-1.200-2z"/></svg>
+  </a>
+</body>
+</html>
